@@ -43,7 +43,7 @@ h1{font-size:34px;background:linear-gradient(90deg,var(--accent),var(--accent2),
 @media(max-width:700px){.sq{width:44px;height:44px;font-size:30px}.board{grid-template-columns:repeat(8,44px);grid-template-rows:repeat(8,44px)}}
 </style>
 </head>
-<body>
+<body><div id="err" style="color:#ff6b6b;background:#1a1a1a;padding:10px;display:none"></div>
 <h1>♟️ Xadrez do Zero ao Super Mestre</h1>
 <p class="sub">100 licoes super explicadas — do absoluto zero ao nivel de grande mestre. Clique nas licoes.</p>
 <div class="wrap">
@@ -65,7 +65,7 @@ h1{font-size:34px;background:linear-gradient(90deg,var(--accent),var(--accent2),
     </div>
   </div>
 </div>
-<script>
+<script>window.onerror=function(m,s,l){document.getElementById("err").style.display="block";document.getElementById("err").textContent="ERRO: "+m+" (linha "+l+")";return false;};
 const PIECES={P:'\u2659',R:'\u2656',N:'\u2658',B:'\u2657',Q:'\u2655',K:'\u2654',p:'\u265F',r:'\u265C',n:'\u265E',b:'\u265D',q:'\u265B',k:'\u265A'};
 let board=[];const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
 function loadFen(fen){board=[];const rows=fen.split('/');for(const r of rows){const row=[];for(const c of r){if(isNaN(c))row.push(c);else for(let i=0;i<+c;i++)row.push(null);}board.push(row);}}
@@ -111,7 +111,7 @@ document.getElementById('next').onclick=()=>{done.add(current);localStorage.setI
 document.getElementById('prev').onclick=()=>{if(current>0){current--;loadLesson(current);}};
 render();renderLessons();loadLesson(0);
 </script>
-  <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=2");</script>
+  <script>window.onerror=function(m,s,l){document.getElementById("err").style.display="block";document.getElementById("err").textContent="ERRO: "+m+" (linha "+l+")";return false;};if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=2");</script>
 </body>
 </html>
 

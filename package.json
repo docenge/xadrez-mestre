@@ -1,0 +1,10 @@
+{
+  "name": "xadrez-mestre",
+  "version": "1.0.0",
+  "description": "Xadrez do Zero ao Super Mestre - 100 licoes",
+  "main": "electron/main.js",
+  "scripts": { "start": "electron .", "build:win": "electron-builder --win", "build:mac": "electron-builder --mac", "build:linux": "electron-builder --linux" },
+  "build": { "appId": "com.chess.master", "productName": "Xadrez Mestre", "files": ["index.html", "sw.js", "manifest.json", "electron/**/*"] },
+  "dependencies": { "electron": "^28.0.0" },
+  "devDependencies": { "electron-builder": "^24.0.0" }
+}

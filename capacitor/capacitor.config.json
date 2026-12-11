@@ -1,0 +1,6 @@
+{
+  "appId": "com.chess.master",
+  "appName": "Xadrez Mestre",
+  "webDir": ".",
+  "server": { "androidScheme": "https" }
+}

@@ -1,27 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>\n<link rel="manifest" href="manifest.json">\n<meta name="theme-color" content="#7c3aed">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xadrez do Zero ao Mestre — 100 Licoes</title>
+<title>Xadrez do Zero ao Super Mestre</title>
 <style>
-:root{--bg1:#0a0e27;--bg2:#1a1f3a;--accent:#7c3aed;--accent2:#06b6d4;--gold:#fbbf24;--glass:rgba(255,255,255,.06)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2),#0f172a);color:#e2e8f0;min-height:100vh;padding:20px;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 30%,rgba(124,58,237,.25),transparent 40%),radial-gradient(circle at 80% 70%,rgba(6,182,212,.2),transparent 40%);pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;max-width:1280px;margin:0 auto}
-h1{font-size:34px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;letter-spacing:-1px;text-align:center;margin-bottom:4px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+:root{--bg:#0a0e27;--accent:#7c3aed;--accent2:#06b6d4;--gold:#fbbf24;--glass:rgba(255,255,255,.06)}
+body{background:linear-gradient(135deg,var(--bg),#1a1f3a,var(--bg));color:#e2e8f0;min-height:100vh;padding:20px;display:flex;flex-direction:column;align-items:center}
+h1{font-size:28px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;margin-bottom:4px;text-align:center}
 .sub{opacity:.7;text-align:center;margin-bottom:16px;font-size:14px}
+.wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;max-width:1200px;width:100%}
 .board-wrap{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.board{display:grid;grid-template-columns:repeat(8,64px);grid-template-rows:repeat(8,64px);border-radius:12px;overflow:hidden;box-shadow:0 0 40px rgba(124,58,237,.3)}
-.sq{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:46px;cursor:pointer;transition:.15s;position:relative}
+.board{display:grid;grid-template-columns:repeat(8,56px);grid-template-rows:repeat(8,56px);border-radius:10px;overflow:hidden;box-shadow:0 0 40px rgba(124,58,237,.3)}
+.sq{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:40px;cursor:pointer;transition:.15s}
 .sq.light{background:#f0d9b5}.sq.dark{background:#b58863}
-.sq.sel{box-shadow:inset 0 0 0 4px #22c55e}
+.sq.sel{box-shadow:inset 0 0 0 3px #22c55e}
 .sq.move{background:rgba(34,197,94,.5)!important}
-.sq.move::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.25)}
+.sq.move::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.2)}
 .sq:hover{filter:brightness(1.15)}
-.panel{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;width:360px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.panel h2{font-size:20px;margin-bottom:10px;background:linear-gradient(90deg,var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;width:100%;max-width:360px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.panel h2{font-size:18px;margin-bottom:10px;background:linear-gradient(90deg,var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;margin:4px 2px;font-weight:600;transition:.2s;box-shadow:0 4px 15px rgba(124,58,237,.4)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,.6)}
 .btn.ghost{background:rgba(255,255,255,.08);box-shadow:none}
@@ -31,87 +30,256 @@ h1{font-size:34px;background:linear-gradient(90deg,var(--accent),var(--accent2),
 .lesson.active{background:linear-gradient(90deg,rgba(124,58,237,.25),rgba(6,182,212,.15));border-color:var(--accent)}
 .lesson b{display:block;margin-bottom:2px}
 .lesson small{opacity:.6;font-size:11px}
-.status{font-weight:700;margin:10px 0;font-size:16px;color:var(--gold)}
-.progress{height:10px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;margin:10px 0}
-.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));transition:width .4s;box-shadow:0 0 10px var(--accent)}
+.status{font-weight:700;margin:10px 0;font-size:15px;color:var(--gold)}
+.progress{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));transition:width .4s}
 .instr{line-height:1.7;font-size:14px;opacity:.95}
 .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;margin-left:6px}
 .badge.novice{background:#22c55e22;color:#22c55e}
 .badge.inter{background:#f59e0b22;color:#f59e0b}
 .badge.adv{background:#ef444422;color:#ef4444}
 .badge.master{background:#a855f722;color:#a855f7}
-@media(max-width:700px){.sq{width:44px;height:44px;font-size:30px}.board{grid-template-columns:repeat(8,44px);grid-template-rows:repeat(8,44px)}}
+#err{color:#ff6b6b;background:#1a1a1a;padding:10px;margin-bottom:16px;display:none;border-radius:8px}
+@media(max-width:700px){.sq{width:38px;height:38px;font-size:26px}.board{grid-template-columns:repeat(8,38px);grid-template-rows:repeat(8,38px)}}
 </style>
 </head>
-<body><div id="err" style="color:#ff6b6b;background:#1a1a1a;padding:10px;display:none"></div>
+<body>
+<div id="err"></div>
 <h1>♟️ Xadrez do Zero ao Super Mestre</h1>
-<p class="sub">100 licoes super explicadas — do absoluto zero ao nivel de grande mestre. Clique nas licoes.</p>
+<p class="sub">100 lições — do absoluto zero ao nível de Grande Mestre</p>
 <div class="wrap">
   <div>
     <div class="board-wrap"><div class="board" id="board"></div></div>
-    <div class="status" id="status">Selecione uma licao.</div>
+    <div class="status" id="status">Carregando...</div>
   </div>
   <div class="panel">
-    <h2>Licoes <span id="counter" style="opacity:.6;font-size:14px"></span></h2>
-    <div class="progress"><div style="width:0%" id="pbar"></div></div>
+    <h2>Lições <span id="counter" style="opacity:.6;font-size:14px"></span></h2>
+    <div class="progress"><div id="pbar" style="width:0%"></div></div>
     <div id="lessons"></div>
     <hr style="margin:14px 0;border-color:rgba(255,255,255,.1)">
-    <h2>Instrucao</h2>
-    <div class="instr" id="instruction">Escolha uma licao para comecar.</div>
-    <div style="margin-top:12px">
+    <h2>Instrução</h2>
+    <div class="instr" id="instruction">Escolha uma lição para começar.</div>
+    <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
       <button class="btn" id="reset">Reiniciar</button>
-      <button class="btn" id="next">Concluir e proxima</button>
+      <button class="btn" id="next">Concluir e próxima</button>
       <button class="btn ghost" id="prev">Anterior</button>
     </div>
   </div>
 </div>
-<script>window.onerror=function(m,s,l){document.getElementById("err").style.display="block";document.getElementById("err").textContent="ERRO: "+m+" (linha "+l+")";return false;};
-const PIECES={P:'\u2659',R:'\u2656',N:'\u2658',B:'\u2657',Q:'\u2655',K:'\u2654',p:'\u265F',r:'\u265C',n:'\u265E',b:'\u265D',q:'\u265B',k:'\u265A'};
-let board=[];const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
-function loadFen(fen){board=[];const rows=fen.split('/');for(const r of rows){const row=[];for(const c of r){if(isNaN(c))row.push(c);else for(let i=0;i<+c;i++)row.push(null);}board.push(row);}}
-loadFen(START);let selected=null,legal=[];
-function render(){const b=document.getElementById('board');b.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=document.createElement('div');sq.className='sq '+((r+c)%2?'dark':'light');if(selected&&selected.r===r&&selected.c===c)sq.classList.add('sel');if(legal.some(m=>m.r===r&&m.c===c))sq.classList.add('move');const p=board[r][c];if(p)sq.textContent=PIECES[p];sq.onclick=()=>click(r,c);b.appendChild(sq);}}
-function inb(r,c){return r>=0&&r<8&&c>=0&&c<8;}
-function color(p){return p===p.toUpperCase()?'w':'b';}
-function moves(r,c){const p=board[r][c];if(!p)return[];const res=[];const col=color(p);const t=p.toLowerCase();const add=(rr,cc)=>{if(!inb(rr,cc))return false;const q=board[rr][cc];if(q===null){res.push({r:rr,c:cc});return true;}if(color(q)!==col){res.push({r:rr,c:cc});}return false;};
- if(t==='p'){const dir=col==='w'?-1:1;const sr=col==='w'?6:1;if(inb(r+dir,c)&&board[r+dir][c]===null){res.push({r:r+dir,c});if(r===sr&&board[r+2*dir][c]===null)res.push({r:r+2*dir,c});}for(const dc of[-1,1]){if(inb(r+dir,c+dc)){const q=board[r+dir][c+dc];if(q&&color(q)!==col)res.push({r:r+dir,c:c+dc});}}}
- else if(t==='n'){for(const [dr,dc] of[[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]])add(r+dr,c+dc);}
- else if(t==='b'||t==='r'||t==='q'){const dirs=[];if(t!=='r')dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);if(t!=='b')dirs.push([1,0],[-1,0],[0,1],[0,-1]);for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(inb(rr,cc)){if(!add(rr,cc))break;rr+=dr;cc+=dc;}}}
- else if(t==='k'){for(const [dr,dc] of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]])add(r+dr,c+dc);}
- return res;}
-function click(r,c){const p=board[r][c];if(selected){const m=legal.find(x=>x.r===r&&x.c===c);if(m){board[r][c]=board[selected.r][selected.c];board[selected.r][selected.c]=null;selected=null;legal=[];render();return;}selected=null;legal=[];}if(p){selected={r,c};legal=moves(r,c);}render();}
+<script>
+// Error handler
+window.onerror = function(msg, url, line) {
+  document.getElementById("err").style.display = "block";
+  document.getElementById("err").textContent = "ERRO: " + msg + " (linha " + line + ")";
+  return false;
+};
 
-// Generate 100 lessons
-const CATS=[
-['Fundamentos','novice'],['Regras','novice'],['Taticas','inter'],['Estrategia','inter'],['Aberturas','inter'],['Meio-jogo','adv'],['Finais','adv'],['Taticas avancadas','adv'],['Jogo de mestre','master'],['Super mestre','master']
+// Pieces
+const PIECES = {P:"♙",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚"};
+let board = [];
+const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+
+function loadFen(fen) {
+  board = [];
+  const rows = fen.split("/");
+  for (const r of rows) {
+    const row = [];
+    for (const c of r) {
+      if (isNaN(c)) row.push(c);
+      else for (let i=0;i<+c;i++) row.push(null);
+    }
+    board.push(row);
+  }
+}
+loadFen(START);
+
+let selected = null, legal = [];
+
+function render() {
+  const b = document.getElementById("board");
+  if (!b) return;
+  b.innerHTML = "";
+  for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
+    const sq = document.createElement("div");
+    sq.className = "sq " + ((r+c)%2?"dark":"light");
+    if (selected && selected.r===r && selected.c===c) sq.classList.add("sel");
+    if (legal.some(m=>m.r===r && m.c===c)) sq.classList.add("move");
+    const p = board[r][c];
+    if (p) sq.textContent = PIECES[p];
+    sq.onclick = () => click(r,c);
+    b.appendChild(sq);
+  }
+}
+
+function inb(r,c){return r>=0&&r<8&&c>=0&&c<8;}
+function color(p){return p===p.toUpperCase()?"w":"b";}
+
+function moves(r,c) {
+  const p = board[r][c]; if (!p) return [];
+  const res = []; const col = color(p); const t = p.toLowerCase();
+  const add = (rr,cc) => {
+    if (!inb(rr,cc)) return false;
+    const q = board[rr][cc];
+    if (q===null) {res.push({r:rr,c:cc});return true;}
+    if (color(q)!==col) {res.push({r:rr,c:cc});}
+    return false;
+  };
+  if (t==="p") {
+    const dir = col==="w"?-1:1;
+    const sr = col==="w"?6:1;
+    if (inb(r+dir,c) && board[r+dir][c]===null) {
+      res.push({r:r+dir,c});
+      if (r===sr && board[r+2*dir][c]===null) res.push({r:r+2*dir,c});
+    }
+    for (const dc of [-1,1]) {
+      if (inb(r+dir,c+dc)) {
+        const q = board[r+dir][c+dc];
+        if (q && color(q)!==col) res.push({r:r+dir,c:c+dc});
+      }
+    }
+  } else if (t==="n") {
+    for (const [dr,dc] of [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]) add(r+dr,c+dc);
+  } else if (t==="b" || t==="r" || t==="q") {
+    const dirs = [];
+    if (t!=="r") dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);
+    if (t!=="b") dirs.push([1,0],[-1,0],[0,1],[0,-1]);
+    for (const [dr,dc] of dirs) {
+      let rr=r+dr,cc=c+dc;
+      while (inb(rr,cc)) {if(!add(rr,cc))break;rr+=dr;cc+=dc;}
+    }
+  } else if (t==="k") {
+    for (const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]) add(r+dr,c+dc);
+  }
+  return res;
+}
+
+function click(r,c) {
+  const p = board[r][c];
+  if (selected) {
+    const m = legal.find(x=>x.r===r && x.c===c);
+    if (m) {
+      board[r][c] = board[selected.r][selected.c];
+      board[selected.r][selected.c] = null;
+      selected = null; legal = []; render(); return;
+    }
+    selected = null; legal = [];
+  }
+  if (p) {selected={r,c}; legal=moves(r,c);}
+  render();
+}
+
+function badge(l) {
+  const names = {novice:"Iniciante",inter:"Intermediário",adv:"Avançado",master:"Mestre"};
+  return '<span class="badge '+l.level+'">'+names[l.level]+"</span>";
+}
+
+// 100 Lessons
+const CATS = [
+  ["Fundamentos","novice"],["Regras","novice"],["Táticas","inter"],["Estratégia","inter"],["Aberturas","inter"],
+  ["Meio-jogo","adv"],["Finais","adv"],["Táticas avançadas","adv"],["Jogo de mestre","master"],["Super mestre","master"]
 ];
-const TOPICS=[
-'Introducao ao tabuleiro','As 64 casas','Coordenadas algebricas','As 32 pecas','O Rei','A Dama','A Torre','O Bispo','O Cavalo','O Peao',
-'Movimento do Rei','Movimento da Dama','Movimento da Torre','Movimento do Bispo','Movimento do Cavalo','Movimento do Peao','Captura','Captura en passant','Promocao','Roque',
-'Xeque','Xeque-mate','Afogamento','Rei vs Rei','Rei+Peao vs Rei','Oposicao','Triangulacao','Regra do quadrado','Lucena','Philidor',
-'Garfo (fork)','Cravada (pin)','Espeto (skewer)','Ataque descoberto','Duplo ataque','Desvio (deflection)','Isca (decoy)','Zugzwang','Zwischenzug','Sacrificio tatico',
-'Centro','Desenvolvimento','Seguranca do rei','Estrutura de peoes','Colunas abertas','Avancos (outposts)','Casas fracas','Atividade das pecas','Iniciativa','Profilaxia',
-'Abertura e4','Abertura d4','Defesa Siciliana','Defesa Francesa','Caro-Kann','Ruy Lopez','Giuoco Piano','Gambito da Dama','Defesa Indiana do Rei','Defesa Nimzo-Indiana',
-'Ataque ao rei','Defesa solida','Trocas favoraveis','Calculo de variantes','Lances candidatos','Planejamento','Desequilibrios','Jogo dinamico','Jogo estatico','Transicoes',
-'Final de torre','Final de bispo','Final de cavalo','Final de dama','Torre vs peao','Bispo vs cavalo','Peao passado','Finais de peoes','Fortaleza','Zugzwang profundo',
-'Combinacoes','Lance quieto','Interferencia','Liberacao de casa','Aniquilacao','Atracao','Desvio avancado','Sacrificio posicional','Sacrificio de troca','Ataque grego',
-'Sacrificio posicional','Sacrificio de troca','Ataque minoritario','Peoes pendurados','Peao de dama isolado','Defesa Benoni','Sistema ourico','Najdorf','Berlin','Pirc/Modern',
-'Calculo 5+ lances','Intuicao','Gestao de tempo','Psicologia','Preparacao','Estilo universal','Criatividade','Partida modelo','Analise pos-partida','Exame final'
+
+const TOPICS = [
+  "Introdução ao tabuleiro","As 64 casas","Coordenadas algébricas","As 32 peças","O Rei","A Dama","A Torre","O Bispo","O Cavalo","O Peão",
+  "Movimento do Rei","Movimento da Dama","Movimento da Torre","Movimento do Bispo","Movimento do Cavalo","Movimento do Peão","Captura","Captura en passant","Promoção","Roque",
+  "Xeque","Xeque-mate","Afogamento","Rei vs Rei","Rei+Peão vs Rei","Oposição","Triangulação","Regra do quadrado","Lucena","Philidor",
+  "Garfo (fork)","Cravada (pin)","Espeto (skewer)","Ataque descoberto","Duplo ataque","Desvio (deflection)","Isca (decoy)","Zugzwang","Zwischenzug","Sacrifício tático",
+  "Centro","Desenvolvimento","Segurança do rei","Estrutura de peões","Colunas abertas","Avanços (outposts)","Casas fracas","Atividade das peças","Iniciativa","Profilaxia",
+  "Abertura e4","Abertura d4","Defesa Siciliana","Defesa Francesa","Caro-Kann","Ruy Lopez","Giuoco Piano","Gambito da Dama","Defesa Indiana do Rei","Defesa Nimzo-Indiana",
+  "Ataque ao rei","Defesa sólida","Trocas favoráveis","Cálculo de variantes","Lances candidatos","Planejamento","Desequilíbrios","Jogo dinâmico","Jogo estático","Transições",
+  "Final de torre","Final de bispo","Final de cavalo","Final de dama","Torre vs peão","Bispo vs cavalo","Peão passado","Finais de peões","Fortaleza","Zugzwang profundo",
+  "Combinações","Lance quieto","Interferência","Liberação de casa","Aniquilação","Atração","Desvio avançado","Sacrifício posicional","Sacrifício de troca","Ataque grego",
+  "Sacrifício posicional 2","Sacrifício de troca 2","Ataque minoritário","Peões pendurados","Peão de dama isolado","Defesa Benoni","Sistema ouriço","Najdorf","Berlim","Pirc/Modern",
+  "Cálculo 5+ lances","Intuição","Gestão de tempo","Psicologia","Preparação","Estilo universal","Criatividade","Partida modelo","Análise pós-partida","Exame final"
 ];
-const FENS=[START,START,START,'8/8/8/3R4/8/8/8/8','8/8/8/3Q4/8/3N4/8/8','8/8/8/4K3/8/8/8/8',START,'8/8/8/3pP3/8/8/8/8',START,START,START,START,START,START,'k7/8/R7/8/8/8/8/R7',START,'8/8/8/8/4P3/4K3/8/4k3',START,'8/8/3q4/8/4N3/8/3k4/8','8/8/8/3b4/8/3N4/3K4/8',START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START];
-function makeText(i,t){return 'Licao '+(i+1)+': '+t+'.\n\nEsta licao explica em detalhe o tema '+t.toLowerCase()+'. Estude a posicao no tabuleiro, mova as pecas para experimentar e clique em "Concluir e proxima" quando dominar. Principios-chave: compreenda o conceito, pratique em posicoes reais, revise erros, e aplique em partidas. Nivel: '+ (i<20?'iniciante':i<50?'intermediario':i<80?'avancado':'mestre')+'.';}
-const lessons=TOPICS.map((t,i)=>({title:(i+1)+'. '+t,text:makeText(i,t),fen:FENS[i%FENS.length],cat:CATS[Math.floor(i/10)][0],level:CATS[Math.floor(i/10)][1]}));
-let current=0,done=new Set(JSON.parse(localStorage.getItem('chessdone100')||'[]'));
-function badge(l){const names={novice:'Iniciante',inter:'Intermediario',adv:'Avancado',master:'Mestre'};return '<span class="badge '+l.level+'">'+names[l.level]+'</span>';}
-function renderLessons(){const el=document.getElementById('lessons');el.innerHTML='';lessons.forEach((l,i)=>{const d=document.createElement('div');d.className='lesson'+(done.has(i)?' done':'')+(i===current?' active':'');d.innerHTML='<b>'+l.title+'</b>'+badge(l)+'<small>'+l.cat+'</small>';d.onclick=()=>{current=i;loadLesson(i);};el.appendChild(d);});updateProgress();}
-function loadLesson(i){const l=lessons[i];loadFen(l.fen);selected=null;legal=[];render();document.getElementById('instruction').innerHTML='<b>'+l.title+'</b><br>'+l.text.replace(/\n/g,'<br>');renderLessons();document.getElementById('counter').textContent=(i+1)+'/'+lessons.length;}
-function updateProgress(){const pct=Math.round(done.size/lessons.length*100);document.getElementById('pbar').style.width=pct+'%';document.getElementById('status').textContent='Progresso: '+done.size+'/'+lessons.length+' licoes ('+pct+'%)';}
-document.getElementById('reset').onclick=()=>{loadFen(lessons[current].fen);selected=null;legal=[];render();};
-document.getElementById('next').onclick=()=>{done.add(current);localStorage.setItem('chessdone100',JSON.stringify([...done]));if(current<lessons.length-1){current++;loadLesson(current);}else{alert('Parabens! Voce completou as 100 licoes e tornou-se um Super Mestre!');renderLessons();}};
-document.getElementById('prev').onclick=()=>{if(current>0){current--;loadLesson(current);}};
-render();renderLessons();loadLesson(0);
+
+const FENS = [
+  START,START,START,
+  "8/8/8/3R4/8/8/8/8",
+  "8/8/8/3Q4/8/3N4/8/8",
+  "8/8/8/4K3/8/8/8/8",
+  START,
+  "8/8/8/3pP3/8/8/8/8",
+  START,START,START,START,START,START,
+  "k7/8/R7/8/8/8/8/R7",
+  START,
+  "8/8/8/8/4P3/4K3/8/4k3",
+  START,
+  "8/8/3q4/8/4N3/8/3k4/8",
+  "8/8/8/3b4/8/3N4/3K4/8",
+  START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,
+  START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,
+  START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START,START
+];
+
+function makeText(i,t) {
+  const level = i<20?"iniciante":i<50?"intermediário":i<80?"avançado":"mestre";
+  return "Lição "+(i+1)+": "+t+".\n\nEsta lição explica em detalhe o tema "+t.toLowerCase()+
+    ". Estude a posição no tabuleiro, mova as peças para experimentar e clique em \"Concluir e próxima\" quando dominar. "+
+    "Princípios-chave: compreenda o conceito, pratique em posições reais, revise erros, e aplique em partidas. Nível: "+level+".";
+}
+
+const lessons = TOPICS.map((t,i)=>({
+  title:(i+1)+". "+t,
+  text:makeText(i,t),
+  fen:FENS[i%FENS.length],
+  cat:CATS[Math.floor(i/10)][0],
+  level:CATS[Math.floor(i/10)][1]
+}));
+
+let current = 0;
+let done = new Set(JSON.parse(localStorage.getItem("chessdone100")||"[]"));
+
+function renderLessons() {
+  const el = document.getElementById("lessons");
+  if (!el) return;
+  el.innerHTML = "";
+  lessons.forEach((l,i)=>{
+    const d = document.createElement("div");
+    d.className = "lesson" + (done.has(i)?" done":"") + (i===current?" active":"");
+    d.innerHTML = "<b>"+l.title+"</b>"+badge(l)+"<small>"+l.cat+"</small>";
+    d.onclick = ()=>{current=i;loadLesson(i);};
+    el.appendChild(d);
+  });
+  updateProgress();
+}
+
+function loadLesson(i) {
+  const l = lessons[i];
+  loadFen(l.fen);
+  selected = null; legal = [];
+  render();
+  const inst = document.getElementById("instruction");
+  if (inst) inst.innerHTML = "<b>"+l.title+"</b><br>"+l.text.replace(/\n/g,"<br>");
+  renderLessons();
+  const ctr = document.getElementById("counter");
+  if (ctr) ctr.textContent = (i+1)+"/"+lessons.length;
+}
+
+function updateProgress() {
+  const pct = Math.round(done.size/lessons.length*100);
+  const pb = document.getElementById("pbar");
+  if (pb) pb.style.width = pct+"%";
+  const st = document.getElementById("status");
+  if (st) st.textContent = "Progresso: "+done.size+"/"+lessons.length+" lições ("+pct+"%)";
+}
+
+document.getElementById("reset").onclick = ()=>{
+  loadFen(lessons[current].fen); selected=null; legal=[]; render();
+};
+document.getElementById("next").onclick = ()=>{
+  done.add(current);
+  localStorage.setItem("chessdone100",JSON.stringify([...done]));
+  if (current < lessons.length-1) {current++; loadLesson(current);}
+  else {alert("Parabéns! Você completou as 100 lições e tornou-se um Super Mestre!"); renderLessons();}
+};
+document.getElementById("prev").onclick = ()=>{if(current>0){current--;loadLesson(current);}};
+
+// Initialize
+render();
+renderLessons();
+loadLesson(0);
 </script>
-  <script>window.onerror=function(m,s,l){document.getElementById("err").style.display="block";document.getElementById("err").textContent="ERRO: "+m+" (linha "+l+")";return false;};if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=2");</script>
+<footer style="text-align:center;opacity:.5;font-size:12px;padding:12px">© 2026 docenge — Todos os direitos reservados</footer>
 </body>
 </html>
-

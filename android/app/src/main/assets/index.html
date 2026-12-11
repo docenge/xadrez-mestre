@@ -111,7 +111,7 @@ document.getElementById('next').onclick=()=>{done.add(current);localStorage.setI
 document.getElementById('prev').onclick=()=>{if(current>0){current--;loadLesson(current);}};
 render();renderLessons();loadLesson(0);
 </script>
-  <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+  <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=2");</script>
 </body>
 </html>
 
